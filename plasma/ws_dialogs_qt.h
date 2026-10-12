@@ -4,6 +4,7 @@
 //---------------------------------------------------------------------------
 //the shared flows' message boxes (shared/ws_dialogs.h) as QMessageBox, the translation as wsTr()
 #include "ws_dialogs.h"
+#include "form3.h"
 #include "ws_tr.h"
 #include <QMessageBox>
 #include <QPushButton>
@@ -30,6 +31,7 @@ public:
   void warning( const std::string &title, const std::string &html ) override { QMessageBox::warning( p, ws_q(title), ws_q(html) ); }
   void hide_main() override { if( mw ) mw->hide(); }
   void show_main() override { if( mw ) mw->show(); }
+  void startmenu_dialog() override { Form3->exec(); }
 private:
   QWidget *p, *mw;
 };

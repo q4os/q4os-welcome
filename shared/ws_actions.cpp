@@ -271,14 +271,30 @@ bool ws_browser_available( const WsSystem &sys )
   return ! ws_simplify( ws_cmd_out("xdg-mime query default x-scheme-handler/https 2>/dev/null") ).empty();
 }
 //---------------------------------------------------------------------------
-void ws_remove_autostart()
+static std::string ws_autostart_dir()
 {
-  ws_debug("removing from autostart");
   std::string xdgcfgh = ws_getenv("XDG_CONFIG_HOME");
   if( xdgcfgh.length() < 1 ) xdgcfgh = ws_getenv("HOME") + "/.config";
+  return xdgcfgh + "/autostart";
+}
+//---------------------------------------------------------------------------
+bool ws_autostart_enabled( const std::string &deskfile )
+{
+  return access( (ws_autostart_dir() + "/" + deskfile).c_str(), F_OK ) == 0;
+}
+//---------------------------------------------------------------------------
+void ws_set_autostart( const std::string &deskfile, bool on )
+{
+  if( on && ws_autostart_enabled(deskfile) ) return;
+  const std::string dir = ws_autostart_dir();
   FILE *hlpfl1;
-  hlpfl1 = popen( ("rm -f " + xdgcfgh + "/autostart/q4os-welcome-screen.desktop").c_str(), "r" ); if( hlpfl1 ) pclose(hlpfl1);
-  hlpfl1 = popen( ("rm -f " + xdgcfgh + "/autostart/q4os-welcome-screen5.desktop").c_str(), "r" ); if( hlpfl1 ) pclose(hlpfl1);
+  if( on ) {
+    ws_debug("adding to autostart");
+    hlpfl1 = popen( ("mkdir -p \"" + dir + "\" && ln -sf /usr/share/applications/" + deskfile + " \"" + dir + "/" + deskfile + "\"").c_str(), "r" ); if( hlpfl1 ) pclose(hlpfl1);
+  } else {
+    ws_debug("removing from autostart");
+    hlpfl1 = popen( ("rm -f \"" + dir + "/q4os-welcome-screen.desktop\" \"" + dir + "/q4os-welcome-screen5.desktop\"").c_str(), "r" ); if( hlpfl1 ) pclose(hlpfl1);
+  }
 }
 //---------------------------------------------------------------------------
 bool ws_debug_on()

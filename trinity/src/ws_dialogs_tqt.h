@@ -4,6 +4,7 @@
 //---------------------------------------------------------------------------
 //the shared flows' message boxes (shared/ws_dialogs.h) as KMessageBox, the translation as i18n()
 #include "ws_dialogs.h"
+#include "form3.h"
 #include <tqwidget.h>
 #include <tdelocale.h>
 #include <tdemessagebox.h>
@@ -25,6 +26,7 @@ public:
   void warning( const std::string &title, const std::string &html ) { KMessageBox::sorry( p, q(html), q(title) ); }
   void hide_main() { if( mw ) mw->hide(); }
   void show_main() { if( mw ) mw->show(); }
+  void startmenu_dialog() { Form3->exec(); }
 private:
   TQWidget *p, *mw;
   static TQString q( const std::string &t ) { return TQString::fromUtf8( t.c_str() ); }

@@ -57,7 +57,10 @@ std::string ws_default_browser( const WsSystem &sys ); //the command that opens 
 bool ws_browser_available( const WsSystem &sys ); //false: a URL would open in whatever else takes text/html (Kate)
 //---------------------------------------------------------------------------
 //--- misc ---
-void ws_remove_autostart(); //"Show this dialog on startup" unchecked: both frontends' autostart entries
+//"Show this dialog on startup": the frontend's own entry (q4os-welcome-screen.desktop for Trinity,
+//q4os-welcome-screen5.desktop for Plasma) in $XDG_CONFIG_HOME/autostart, a link to /usr/share/applications
+bool ws_autostart_enabled( const std::string &deskfile );
+void ws_set_autostart( const std::string &deskfile, bool on ); //off removes both frontends' entries
 bool ws_debug_on(); //Q4_WELCOMESCREEN_DEBUG=1
 void ws_debug( const std::string &text );
 //---------------------------------------------------------------------------

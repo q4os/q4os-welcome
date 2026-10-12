@@ -1,3 +1,25 @@
+q4os-welcome (4.4.0-a6) UNRELEASED; urgency=medium
+
+  * Qt5: autostarted on Plasma, the Welcome screen could come up before the
+    panel, as X-KDE-autostart-after=panel is a KDE 3/4 key Plasma does not
+    read. It now waits until plasmashell's panel has laid out its widgets
+    (asked over D-Bus), plus 1.5 s at a login (plasmashell younger than a
+    minute) for the panel window to be drawn - Plasma 5 lays the widgets out
+    before the window is on screen; with no panel it shows after 30 s.
+    Started from the menu, or outside Plasma, it shows at once.
+  * "Show this dialog on startup" can be switched back on: the box shows
+    whether the autostart entry is there, and ticking it again recreates it
+    (both frontends). Before, it was always ticked and only ever removed the
+    entry.
+  * More options: "Donate to Q4OS" carries the q4os-imager heart (16/32 px
+    PNG in q4os-welcome-common, source common/icons/heart-donate.svg).
+  * The main window's logic moves to shared/ws_flows (its texts, what each
+    button does, the "More options" entries, their order and actions), so
+    the Trinity and the Qt frontend keep only their widgets. The shared
+    WsDialogs gains startmenu_dialog() for button 4's start menu form.
+
+ -- Q4OS Team <devteam@q4os.org>  Sun, 11 Oct 2026 18:00:00 +0200
+
 q4os-welcome (4.4.0-a5) UNRELEASED; urgency=medium
 
   * Automatic login outside Trinity asks for the password through polkit

@@ -44,7 +44,7 @@ for XSIZE in 16 24 32 48 64 128 ; do
   cp $SETUPDIR/common/icons/hi${XSIZE}-app-welcomescreen.svg $OUTDIR_COMMON/usr/share/icons/hicolor/${XSIZE}x${XSIZE}/apps/welcome-screen.svg
 done
 mkdir -p $OUTDIR_COMMON/opt/program_files/q4os-welcome/share/
-cp $SETUPDIR/common/data/background1.png $SETUPDIR/common/data/background2.png $OUTDIR_COMMON/opt/program_files/q4os-welcome/share/
+cp $SETUPDIR/common/data/background1.png $SETUPDIR/common/data/background2.png $SETUPDIR/common/data/heart16.png $SETUPDIR/common/data/heart32.png $OUTDIR_COMMON/opt/program_files/q4os-welcome/share/
 
 #--- compile+install this package's own localization (moved here from q4os-i18n, which
 # no longer ships this domain - see debian/changelog). The .mo files go to /usr/share/locale,

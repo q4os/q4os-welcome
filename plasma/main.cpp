@@ -8,12 +8,56 @@
 #include "ws_tr.h"
 
 #include <QApplication>
+#include <QDBusConnection>
+#include <QDBusConnectionInterface>
+#include <QDBusMessage>
+#include <QDBusReply>
+#include <QElapsedTimer>
+#include <QFile>
 #include <QGuiApplication>
 #include <QIcon>
 #include <QMainWindow>
 #include <QScreen>
+#include <QTimer>
 
 #include <clocale>
+#include <unistd.h>
+//---------------------------------------------------------------------------
+//Plasma starts the autostart programs as soon as plasmashell is on D-Bus, before it has drawn its
+//panel (X-KDE-autostart-after=panel in the .desktop is a KDE 3/4 key Plasma ignores), so the window
+//could come up on an empty screen with the panel appearing after it. Asks plasmashell whether a
+//panel has laid out its widgets yet - panels() alone lists them from the config before they are on
+//screen; any error (the shell still starting, scripting locked down) counts as no.
+static bool plasma_panel_ready()
+{
+  QDBusConnectionInterface *bus = QDBusConnection::sessionBus().interface();
+  if( !bus || !bus->isServiceRegistered("org.kde.plasmashell") ) return false;
+  QDBusMessage msg = QDBusMessage::createMethodCall( "org.kde.plasmashell", "/PlasmaShell", "org.kde.PlasmaShell", "evaluateScript" );
+  msg << QString("var n = 0; panels().forEach(function(p) { p.widgets().forEach(function(w) {"
+                 " var g = w.geometry; if( g && g.width > 0 ) n++; }); }); print(n);");
+  const QDBusMessage reply = QDBusConnection::sessionBus().call( msg, QDBus::Block, 5000 );
+  if( reply.type() != QDBusMessage::ReplyMessage || reply.arguments().isEmpty() ) return false;
+  return reply.arguments().first().toString().trimmed().toInt() > 0;
+}
+//---------------------------------------------------------------------------
+//true at a login: plasmashell started less than a minute ago, or is not there yet. Plasma 5 starts
+//the autostart programs later than Plasma 6, when the panel has laid out its widgets but its window
+//is not on screen yet (a129 P1: the welcome window came up 0.5 s before the panel on bookworm)
+static bool plasma_starting()
+{
+  QDBusConnectionInterface *bus = QDBusConnection::sessionBus().interface();
+  if( !bus ) return true;
+  const QDBusReply<uint> pid = bus->servicePid("org.kde.plasmashell");
+  if( !pid.isValid() ) return true;
+  QFile stat( QString("/proc/%1/stat").arg(pid.value()) ), uptime("/proc/uptime");
+  if( !stat.open(QIODevice::ReadOnly) || !uptime.open(QIODevice::ReadOnly) ) return true;
+  //the start time is field 22, in clock ticks since boot; the fields after the ")" of the name start at 3
+  const QList<QByteArray> f = stat.readAll().split(')').last().trimmed().split(' ');
+  if( f.size() < 20 ) return true;
+  const double started = f.at(19).toDouble() / sysconf(_SC_CLK_TCK);
+  const double now = uptime.readAll().split(' ').first().toDouble();
+  return now - started < 60;
+}
 //---------------------------------------------------------------------------
 int main( int argc, char **argv )
 {
@@ -36,10 +80,37 @@ int main( int argc, char **argv )
   mainWin.setCentralWidget( Form1 );
   Form1->show();
   mainWin.adjustSize();
-  //the Trinity window's place: centred, in the upper part of the screen
-  const QRect scr = app.primaryScreen()->availableGeometry();
-  mainWin.move( scr.x() + (scr.width() - mainWin.width()) / 2, scr.y() + (scr.height() - mainWin.height()) / 4 );
-  mainWin.show();
+  auto showMainWin = [&app, &mainWin]() {
+    //the Trinity window's place: centred, in the upper part of the screen
+    const QRect scr = app.primaryScreen()->availableGeometry();
+    mainWin.move( scr.x() + (scr.width() - mainWin.width()) / 2, scr.y() + (scr.height() - mainWin.height()) / 4 );
+    mainWin.show();
+  };
+
+  //on Plasma, show the window once the panel is there: at a login 1.5 s after its widgets are laid
+  //out, for its window to be mapped and drawn; started from the menu at once. After 30 s without a
+  //panel (none configured) show it anyway
+  if( !qgetenv("XDG_CURRENT_DESKTOP").contains("KDE") ) {
+    showMainWin();
+  } else {
+    const bool login = plasma_starting();
+    if( !login && plasma_panel_ready() ) {
+      showMainWin();
+    } else {
+      QTimer *waitPanel = new QTimer( &app );
+      QElapsedTimer *waited = new QElapsedTimer(); waited->start();
+      QObject::connect( waitPanel, &QTimer::timeout, [=]() {
+        if( plasma_panel_ready() ) {
+          waitPanel->stop();
+          QTimer::singleShot( login ? 1500 : 500, showMainWin );
+        } else if( waited->elapsed() > 30000 ) {
+          waitPanel->stop();
+          showMainWin();
+        }
+      } );
+      waitPanel->start( 500 );
+    }
+  }
 
   return app.exec();
 }

@@ -3,7 +3,7 @@
 #define WS_PATHS_H
 //---------------------------------------------------------------------------
 //the one place the installed paths shared by the frontends are defined
-#define WS_SHARE_DIR "/opt/program_files/q4os-welcome/share/" //background1.png (Q4OS), background2.png (Quark) - q4os-welcome-common
+#define WS_SHARE_DIR "/opt/program_files/q4os-welcome/share/" //background1.png (Q4OS), background2.png (Quark), heart16/32.png (Donate) - q4os-welcome-common
 #define WS_SCRIPTS_DIR "/usr/share/apps/q4os_system/bin/" //dwnld_instl.sh, kmenu_struct.sh (q4os-base)
 #define WS_PROFILER_CMD "desktop-profiler" //q4os-sw-profiler-common's launcher of the session's profiler frontend
 //the Software Centre, through q4os-swcentre-common's launcher, the same way

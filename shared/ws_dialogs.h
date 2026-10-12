@@ -18,6 +18,7 @@ public:
   virtual void warning( const std::string &title, const std::string &html ) = 0;
   virtual void hide_main() = 0; //the Welcome window, while a tool it started runs
   virtual void show_main() = 0;
+  virtual void startmenu_dialog() = 0; //the frontend's start menu form (Form3), modal
 };
 //---------------------------------------------------------------------------
 #endif // WS_DIALOGS_H

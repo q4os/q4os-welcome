@@ -10,6 +10,7 @@
 
 #include <QCheckBox>
 #include <QFrame>
+#include <QIcon>
 #include <QLabel>
 #include <QMenu>
 #include <QMessageBox>
@@ -37,149 +38,44 @@ TForm1::TForm1( QWidget* parent ) : QWidget( parent )
   mw = parent;
 
   sys = ws_probe();
+  //ticked only while the entry is there, so a dialog opened from the menu shows the real state and
+  //ticking the box again brings the autostart back
+  checkBox1->setChecked( ws_autostart_enabled(WS_DESKFILE_PLASMA) );
 
-  //the intro, with the edition's name; the split form is kept registered for future versions
-  QString hlpstr1 = wsTr(WS_STR_INTRO);
-  QString hlpstr2 = "<font size=\"4\"><p align=justify><b>" + wsTr(WS_STR_INTRO_1) + "</b>, " + wsTr(WS_STR_INTRO_2) + "</p><p align=justify>" + wsTr(WS_STR_INTRO_3) + "</p></font>";
-  hlpstr1 = ws_q( ws_edition_name( ws_s(hlpstr1), sys ) );
+  //the texts, the buttons and the menu entries come from shared/ws_flows, as in the Trinity frontend
+  WsDialogsQt d(this, mw);
+  const WsMainTexts t = ws_main_texts( d, sys );
   pixmapLabel1->setPixmap( QPixmap( ws_q(sys.background) ) );
-  textLabel1->setText( hlpstr1 );
-
-  pushButton3->setText( wsTr(WS_STR_SCREEN_SCALING) );
-  pushButton3->setToolTip( "<font size=\"4\"><p>" + wsTr(WS_STR_SCREEN_SCALING_TIP) + "</p></font>" );
-
-  hlpstr1 = ws_q( ws_edition_name( ws_s(wsTr(WS_STR_DONATE)), sys ) );
-  popmenu1 = new QMenu(this);
-  if(sys.session == "trinity") popmenu1->addAction( wsTr(WS_STR_DESKTOP_EFFECTS), this, &TForm1::slot1 );
-  if(sys.swap_button4) {
-    pushButton4->setText( wsTr(WS_STR_HARDWARE_INFO) );
-    pushButton4->setToolTip( "<font size=\"4\"><p>" + wsTr(WS_STR_HARDWARE_INFO_TIP) + "</p></font>" );
-  } else {
-    if(sys.hwinfo_cmd.length() > 1) popmenu1->addAction( wsTr(WS_STR_HARDWARE_INFO), this, &TForm1::slot4 );
+  textLabel1->setText( ws_q(t.intro) );
+  pushButton3->setText( ws_q(t.button3) );
+  pushButton3->setToolTip( ws_q(t.button3_tip) );
+  if( ! t.button4.empty() ) {
+    pushButton4->setText( ws_q(t.button4) );
+    pushButton4->setToolTip( ws_q(t.button4_tip) );
   }
-  popmenu1->addAction( wsTr(WS_STR_DOCUMENTS_ONLINE), this, &TForm1::slot2 );
-  popmenu1->addSeparator();
-  popmenu1->addAction( wsTr(WS_STR_PATREON), this, &TForm1::slot5 );
-  popmenu1->addAction( hlpstr1, this, &TForm1::slot3 ); //Donate to Q4OS
 
-  connect( pushButton1, &QPushButton::clicked, this, &TForm1::button1_click );
-  connect( pushButton2, &QPushButton::clicked, this, &TForm1::button2_click );
-  connect( pushButton3, &QPushButton::clicked, this, &TForm1::button3_click );
-  connect( pushButton4, &QPushButton::clicked, this, &TForm1::button4_click );
-  connect( pushButton5, &QPushButton::clicked, this, &TForm1::button5_click );
-  connect( pushButton6, &QPushButton::clicked, this, &TForm1::button6_click );
+  popmenu1 = new QMenu(this);
+  for( const WsMoreItem &it : ws_more_options( d, sys ) ) {
+    if( it.id == ws_more_separator ) { popmenu1->addSeparator(); continue; }
+    QIcon icon;
+    if( ! it.icon16.empty() ) { icon.addFile( ws_q(it.icon16) ); icon.addFile( ws_q(it.icon32) ); }
+    const int id = it.id;
+    popmenu1->addAction( icon, ws_q(it.label), this, [this, id]() { WsDialogsQt d(this, mw); ws_flow_more_option( d, sys, id ); } );
+  }
+
+  QPushButton *buttons[] = { pushButton1, pushButton2, pushButton3, pushButton4, pushButton5, pushButton6 };
+  for( int n = 1; n <= 6; n++ )
+    connect( buttons[n - 1], &QPushButton::clicked, this, [this, n]() { WsDialogsQt d(this, mw); ws_flow_button( d, sys, n ); } );
   connect( pushButton20, &QPushButton::clicked, this, &TForm1::button20_click );
 }
 //---------------------------------------------------------------------------
 TForm1::~TForm1()
 {
-  if( checkBox1->isChecked() == false ) {
-    ws_remove_autostart();
-  }
-}
-//---------------------------------------------------------------------------
-void TForm1::button1_click()
-{
-  ws_run_swcentre();
-}
-//---------------------------------------------------------------------------
-void TForm1::button2_click()
-{
-  WsDialogsQt d(this, mw);
-  ws_flow_run_profiler( d );
-}
-//---------------------------------------------------------------------------
-void TForm1::button3_click()
-{
-  action_screen_scaling();
-}
-//---------------------------------------------------------------------------
-void TForm1::button4_click()
-{
-  if(sys.swap_button4)
-    action_hw_info();
-  else
-    action_switch_startmenu();
-}
-//---------------------------------------------------------------------------
-void TForm1::button5_click()
-{
-  action_autologin();
-}
-//---------------------------------------------------------------------------
-void TForm1::button6_click()
-{
-  ws_install_codecs();
+  ws_set_autostart( WS_DESKFILE_PLASMA, checkBox1->isChecked() );
 }
 //---------------------------------------------------------------------------
 void TForm1::button20_click()
 {
   popmenu1->popup( frame5->mapToGlobal( QPoint(pushButton20->pos().x() + pushButton20->width() - 10, pushButton20->pos().y() + pushButton20->height() - 10) ) );
-}
-//---------------------------------------------------------------------------
-void TForm1::slot1()
-{
-  action_desktop_effects();
-}
-//---------------------------------------------------------------------------
-void TForm1::slot2()
-{
-  WsDialogsQt d(this, mw);
-  if( ! ws_flow_browser_ready( d, sys ) ) return;
-  ws_open_docs();
-}
-//---------------------------------------------------------------------------
-void TForm1::slot3()
-{
-  WsDialogsQt d(this, mw);
-  if( ! ws_flow_browser_ready( d, sys ) ) return;
-  ws_open_donate();
-}
-//---------------------------------------------------------------------------
-void TForm1::slot4()
-{
-  action_hw_info();
-}
-//---------------------------------------------------------------------------
-void TForm1::slot5()
-{
-  WsDialogsQt d(this, mw);
-  if( ! ws_flow_browser_ready( d, sys ) ) return;
-  ws_open_patreon(sys);
-}
-//---------------------------------------------------------------------------
-bool TForm1::check_desktop_session()
-{
-  WsDialogsQt d(this, mw);
-  return ws_flow_trinity_only( d, sys );
-}
-//---------------------------------------------------------------------------
-void TForm1::action_desktop_effects()
-{
-  WsDialogsQt d(this, mw);
-  ws_flow_desktop_effects( d, sys );
-}
-//---------------------------------------------------------------------------
-void TForm1::action_screen_scaling()
-{
-  WsDialogsQt d(this, mw);
-  ws_flow_screen_scaling( d, sys );
-}
-//---------------------------------------------------------------------------
-void TForm1::action_switch_startmenu()
-{
-  if( ! check_desktop_session() ) { return; }
-  Form3->exec();
-}
-//---------------------------------------------------------------------------
-void TForm1::action_autologin()
-{
-  WsDialogsQt d(this, mw);
-  ws_flow_autologin( d, sys );
-}
-//---------------------------------------------------------------------------
-void TForm1::action_hw_info()
-{
-  ws_hw_info(sys);
 }
 //---------------------------------------------------------------------------

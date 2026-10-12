@@ -1,6 +1,7 @@
 //---------------------------------------------------------------------------
 #include "ws_flows.h"
 #include "ws_strings.h"
+#include "ws_paths.h"
 //---------------------------------------------------------------------------
 void ws_flow_run_profiler( WsDialogs &d )
 {
@@ -78,5 +79,63 @@ void ws_flow_startmenu_done( WsDialogs &d, int type )
   else if( type == ws_menu_type_classic ) msgid = WS_STR_MENU_CLASSIC;
   else if( type == ws_menu_type_keep ) msgid = "";
   d.info( d.tr(WS_STR_STARTMENU_CONFIG), (msgid[0] == '\0') ? std::string() : d.tr(msgid) );
+}
+//---------------------------------------------------------------------------
+static std::string ws_tip( WsDialogs &d, const char *msgid )
+{
+  return "<font size=\"4\"><p>" + d.tr(msgid) + "</p></font>";
+}
+//---------------------------------------------------------------------------
+WsMainTexts ws_main_texts( WsDialogs &d, const WsSystem &sys )
+{
+  WsMainTexts t;
+  t.intro = ws_edition_name( d.tr(WS_STR_INTRO), sys );
+  t.button3 = d.tr(WS_STR_SCREEN_SCALING);
+  t.button3_tip = ws_tip( d, WS_STR_SCREEN_SCALING_TIP );
+  if( sys.swap_button4 ) {
+    t.button4 = d.tr(WS_STR_HARDWARE_INFO);
+    t.button4_tip = ws_tip( d, WS_STR_HARDWARE_INFO_TIP );
+  }
+  return t;
+}
+//---------------------------------------------------------------------------
+void ws_flow_button( WsDialogs &d, const WsSystem &sys, int n )
+{
+  switch( n ) {
+    case 1: ws_run_swcentre(); break;
+    case 2: ws_flow_run_profiler( d ); break;
+    case 3: ws_flow_screen_scaling( d, sys ); break;
+    case 4:
+      if( sys.swap_button4 ) ws_hw_info( sys );
+      else if( ws_flow_trinity_only( d, sys ) ) d.startmenu_dialog();
+      break;
+    case 5: ws_flow_autologin( d, sys ); break;
+    case 6: ws_install_codecs(); break;
+  }
+}
+//---------------------------------------------------------------------------
+std::vector<WsMoreItem> ws_more_options( WsDialogs &d, const WsSystem &sys )
+{
+  std::vector<WsMoreItem> m;
+  if( sys.session == "trinity" ) m.push_back( { ws_more_effects, d.tr(WS_STR_DESKTOP_EFFECTS), "", "" } );
+  //with Plasma's button 4 already "Hardware info", the menu has no second one
+  if( ! sys.swap_button4 && sys.hwinfo_cmd.length() > 1 ) m.push_back( { ws_more_hwinfo, d.tr(WS_STR_HARDWARE_INFO), "", "" } );
+  m.push_back( { ws_more_docs, d.tr(WS_STR_DOCUMENTS_ONLINE), "", "" } );
+  m.push_back( { ws_more_separator, "", "", "" } );
+  m.push_back( { ws_more_patreon, d.tr(WS_STR_PATREON), "", "" } );
+  //the q4os-imager heart
+  m.push_back( { ws_more_donate, ws_edition_name( d.tr(WS_STR_DONATE), sys ), WS_SHARE_DIR "heart16.png", WS_SHARE_DIR "heart32.png" } );
+  return m;
+}
+//---------------------------------------------------------------------------
+void ws_flow_more_option( WsDialogs &d, const WsSystem &sys, int id )
+{
+  switch( id ) {
+    case ws_more_effects: ws_flow_desktop_effects( d, sys ); break;
+    case ws_more_hwinfo: ws_hw_info( sys ); break;
+    case ws_more_docs: if( ws_flow_browser_ready( d, sys ) ) ws_open_docs(); break;
+    case ws_more_patreon: if( ws_flow_browser_ready( d, sys ) ) ws_open_patreon( sys ); break;
+    case ws_more_donate: if( ws_flow_browser_ready( d, sys ) ) ws_open_donate(); break;
+  }
 }
 //---------------------------------------------------------------------------

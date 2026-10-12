@@ -21,29 +21,12 @@ public:
     ~TForm1();
 
 private:
-    bool check_desktop_session();
-    void action_screen_scaling();
-    void action_desktop_effects();
-    void action_switch_startmenu();
-    void action_autologin();
-    void action_hw_info();
     QWidget *mw;
     WsSystem sys; //what shared/ws_actions probed about this system
     QMenu *popmenu1;
 
 private slots:
-    void button1_click();
-    void button2_click();
-    void button3_click();
-    void button4_click();
-    void button5_click();
-    void button6_click();
     void button20_click();
-    void slot1();
-    void slot2();
-    void slot3();
-    void slot4();
-    void slot5();
 };
 //---------------------------------------------------------------------------
 extern TForm1 *Form1;
