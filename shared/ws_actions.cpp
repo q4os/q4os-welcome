@@ -157,7 +157,10 @@ bool ws_autologin( bool enable, const WsSystem &sys )
       system("tdesudo --comment \"Please enter your password for verification:\" -d --noignorebutton \"ctrl-autologin --enable\"");
     else
       system("tdesudo --comment \"Please enter your password for verification:\" -d --noignorebutton \"ctrl-autologin --disable\"");
-    return ws_sudo_ok();
+    //tdesudo always exits 0, and sudo keeps its timestamp per tty (timestamp_type=tty, e.g. Ubuntu 26.04), so
+    //"sudo -n" cannot see the password given to tdesudo - read back what ctrl-autologin wrote instead
+    if( enable ) return system("[ \"$( kreadcfgpm --file /etc/trinity/tdm/tdmrc --group X-:0-Core --key AutoLoginEnable )\" = true ]") == 0;
+    return system("[ \"$( kreadcfgpm --file /etc/trinity/tdm/tdmrc --group X-:0-Core --key AutoLoginEnable )\" = false ]") == 0;
   }
   //the other sessions ask through polkit; pkexec's exit code tells whether the password was given
   if( enable ) {
