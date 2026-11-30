@@ -1,3 +1,15 @@
+q4os-welcome (4.4.0-a7) UNRELEASED; urgency=medium
+
+  * Trinity autologin: success is confirmed by reading back tdmrc instead of
+    "sudo -n", which always failed where sudo keeps its timestamp per tty
+    (Quark 26.04), so the "Automatic login is now enabled" message never
+    appeared (commit e303b9d).
+  * Translations: German and Brazilian Portuguese reviews from q4os-i18n
+    (volunteers, de 2026-11-14 / pt_BR 2026-10-11) synced into the package
+    (de/welcome-screen, pt_BR/welcome-screen).
+
+ -- Q4OS Team <devteam@q4os.org>  Mon, 30 Nov 2026 20:32:58 +0100
+
 q4os-welcome (4.4.0-a6) UNRELEASED; urgency=medium
 
   * Qt5: autostarted on Plasma, the Welcome screen could come up before the
