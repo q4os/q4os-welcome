@@ -7,6 +7,7 @@ q4os-welcome (4.4.0-a7) UNRELEASED; urgency=medium
   * Translations: German and Brazilian Portuguese reviews from q4os-i18n
     (volunteers, de 2026-11-14 / pt_BR 2026-10-11) synced into the package
     (de/welcome-screen, pt_BR/welcome-screen).
+  * Menu entry name in Brazilian Portuguese updated from the volunteer revisions in q4os-i18n (de 5b3cb90, pt 880664e, pt_BR abf229a).
 
  -- Q4OS Team <devteam@q4os.org>  Mon, 30 Nov 2026 20:32:58 +0100
 
