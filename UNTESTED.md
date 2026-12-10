@@ -14,3 +14,8 @@
   Sign out -> window closes -> plain title; Sign in -> closes once signed in. RELEASE NOTE: TDE's option
   parser rejects unknown options, so this q4os-welcome needs the q4os-account that knows --signout (Breaks/
   versioned relation, or ship together).
+- 2026-12-10 (a151 follow-up, owner, Plasma VM): once, after More options > Sign in, the window title and the
+  menu item stayed "signed out" until a second attempt; after a reboot both refreshed at once - not reproduced,
+  no code change. Only known path that gives it: the account window closed (or Cancel) while "Contacting
+  q4os.org ..." - the sign-in finishes in the background after Welcome has re-read the state. Next release: check
+  Sign in / Sign out refreshes title + item on Plasma and on Trinity (Trinity not re-checked since 2026-12-08).
