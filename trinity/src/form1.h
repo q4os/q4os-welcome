@@ -24,6 +24,7 @@ public:
 
 private:
     void button( int n );
+    void account_state(); //the title's "signed in (q4os.org: <user>)" and the Sign in / Sign out item
     TQWidget *mw;
     WsSystem sys; //what shared/ws_actions probed about this system
     TQPopupMenu *popmenu1;

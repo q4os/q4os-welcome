@@ -60,13 +60,25 @@ TForm1::TForm1( QWidget* parent ) : QWidget( parent )
     QIcon icon;
     if( ! it.icon16.empty() ) { icon.addFile( ws_q(it.icon16) ); icon.addFile( ws_q(it.icon32) ); }
     const int id = it.id;
-    popmenu1->addAction( icon, ws_q(it.label), this, [this, id]() { WsDialogsQt d(this, mw); ws_flow_more_option( d, sys, id ); } );
+    QAction *a1 = popmenu1->addAction( icon, ws_q(it.label), this, [this, id]() {
+      WsDialogsQt d(this, mw); ws_flow_more_option( d, sys, id );
+      if( id == ws_more_account ) account_state();
+    } );
+    if( id == ws_more_account ) account_act = a1;
   }
 
   QPushButton *buttons[] = { pushButton1, pushButton2, pushButton3, pushButton4, pushButton5, pushButton6 };
   for( int n = 1; n <= 6; n++ )
     connect( buttons[n - 1], &QPushButton::clicked, this, [this, n]() { WsDialogsQt d(this, mw); ws_flow_button( d, sys, n ); } );
   connect( pushButton20, &QPushButton::clicked, this, &TForm1::button20_click );
+  account_state();
+}
+//---------------------------------------------------------------------------
+void TForm1::account_state()
+{
+  WsDialogsQt d(this, mw);
+  if( mw ) mw->setWindowTitle( wsTr("Welcome screen") + ws_q( ws_title_suffix( d ) ) ); //as the Desktop Profiler's
+  if( account_act ) account_act->setText( ws_q( ws_account_label( d ) ) );
 }
 //---------------------------------------------------------------------------
 TForm1::~TForm1()

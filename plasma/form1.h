@@ -24,6 +24,8 @@ private:
     QWidget *mw;
     WsSystem sys; //what shared/ws_actions probed about this system
     QMenu *popmenu1;
+    QAction *account_act = nullptr;
+    void account_state(); //the title's "signed in (q4os.org: <user>)" and the Sign in / Sign out item
 
 private slots:
     void button20_click();

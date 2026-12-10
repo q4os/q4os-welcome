@@ -21,6 +21,7 @@
 #include <tdelocale.h>
 #include <tdemessagebox.h>
 #include <tdeapplication.h>
+#include <tdemainwindow.h>
 //---------------------------------------------------------------------------
 TForm1 *Form1;
 //---------------------------------------------------------------------------
@@ -56,6 +57,15 @@ TForm1::TForm1( TQWidget* parent, const char* name, WFlags fl ) : TForm_ui_form1
     else popmenu1->insertItem( TQIconSet( TQPixmap( ws_q(it.icon16) ) ), ws_q(it.label), it.id );
   }
   connect( popmenu1, DQ_SIGNAL(activated(int)), this, DQ_SLOT(more_option(int)) );
+  account_state();
+}
+//---------------------------------------------------------------------------
+void TForm1::account_state()
+{
+  WsDialogsTqt d(this, mw);
+  TDEMainWindow *w1 = dynamic_cast<TDEMainWindow*>( topLevelWidget() );
+  if( w1 ) w1->setPlainCaption( i18n("Welcome screen") + ws_q( ws_title_suffix( d ) ) ); //as the Desktop Profiler's
+  if( popmenu1->indexOf( ws_more_account ) >= 0 ) popmenu1->changeItem( ws_more_account, ws_q( ws_account_label( d ) ) );
 }
 //---------------------------------------------------------------------------
 TForm1::~TForm1()
@@ -85,5 +95,6 @@ void TForm1::more_option( int id )
 {
   WsDialogsTqt d(this, mw);
   ws_flow_more_option( d, sys, id );
+  if( id == ws_more_account ) account_state();
 }
 //---------------------------------------------------------------------------

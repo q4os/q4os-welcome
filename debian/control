@@ -19,7 +19,7 @@ Description: Q4OS welcome screen common files.
 Package: q4os-welcome
 Architecture: any
 Depends: ${shlibs:Depends}, ${misc:Depends}, q4os-cpuq, q4os-welcome-common (= ${source:Version})
-Recommends:
+Recommends: q4os-account-trinity (>= 1.0-a1)
 Conflicts:
 Replaces:
 Breaks:
@@ -28,7 +28,7 @@ Description: Q4OS welcome screen based on TDE libraries.
 Package: q4os-welcome5
 Architecture: any
 Depends: ${shlibs:Depends}, ${misc:Depends}, q4os-cpuq5, q4os-welcome-common (= ${source:Version}), pkexec | policykit-1
-Recommends:
+Recommends: q4os-account5 (>= 1.0-a1)
 Conflicts:
 Replaces:
 Breaks:

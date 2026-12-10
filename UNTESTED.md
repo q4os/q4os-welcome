@@ -1,3 +1,16 @@
 # Untested changes
 
 - 2026-12-01: menu entry names (Name[xx]/GenericName[xx]/Comment[xx] in .desktop files) from the q4os-shortcuts catalog of q4os-i18n. Test: under German / Brazilian Portuguese the menu shows the new names; desktop-file-validate shows no new errors.
+- 2026-12-08 (a151, task-dir copy, NOT in the real tree yet): owner: More options gets "Sign in" just before
+  "Documents online" ("Sign out" when signed in); it opens the q4os.org account window (signed out: with
+  --signin, which closes itself once signed in); no account tool -> an explanation. Signed in, the window
+  title is "Welcome screen - signed in (q4os.org: <user>)", as the Desktop Profiler's; title and item are
+  refreshed when the account window closes. Trinity VM (06f3874a): title signed in; item placement; Sign out
+  -> account window -> signed out -> plain title + "Sign in"; Sign in -> signed in -> title back. Not tested:
+  the missing-tool message. [CLEARED 2026-12-08: VM-checked, launcher moved away -> the message] New msgids: Sign in, Sign out, signed in, the missing-tool text. Plasma: edited,
+  NOT built. Needs a version bump and q4os-welcome Suggests/nothing (works without the account tool).
+- 2026-12-08: owner: after Sign out, back to the welcome screen: "Sign out" starts the account window with the
+  new --signout (q4os-account closes itself once signed out). Trinity VM (welcome 72ffb340, account fb8c6523):
+  Sign out -> window closes -> plain title; Sign in -> closes once signed in. RELEASE NOTE: TDE's option
+  parser rejects unknown options, so this q4os-welcome needs the q4os-account that knows --signout (Breaks/
+  versioned relation, or ship together).

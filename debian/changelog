@@ -1,3 +1,12 @@
+q4os-welcome (4.4.0-a8) UNRELEASED; urgency=medium
+
+  * More options: "Sign in" / "Sign out" of the q4os.org account (q4os-account,
+    Recommends q4os-account-trinity / q4os-account5 (>= 1.0-a1) for
+    --signout); the window title shows the signed-in account. Without the
+    account tool the item explains how to install it.
+
+ -- Q4OS Team <devteam@q4os.org>  Tue, 08 Dec 2026 18:42:01 +0100
+
 q4os-welcome (4.4.0-a7) UNRELEASED; urgency=medium
 
   * Trinity autologin: success is confirmed by reading back tdmrc instead of

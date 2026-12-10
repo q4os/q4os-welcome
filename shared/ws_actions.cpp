@@ -101,6 +101,32 @@ void ws_run_swcentre()
   FILE *hlpfl1 = popen( WS_SWCENTRE_CMD " &", "w" ); if( hlpfl1 ) pclose(hlpfl1);
 }
 //---------------------------------------------------------------------------
+bool ws_account_available()
+{
+  //the launcher and one of the windows: the launcher runs either one, whichever is installed
+  return (access( WS_ACCOUNT_BIN, X_OK ) == 0) && ((access( WS_ACCOUNT_EXU_TDE, X_OK ) == 0) || (access( WS_ACCOUNT_EXU_QT, X_OK ) == 0));
+}
+//---------------------------------------------------------------------------
+void ws_run_account( bool signin )
+{
+  FILE *hlpfl1 = popen( signin ? WS_ACCOUNT_BIN " --signin" : WS_ACCOUNT_BIN " --signout", "w" ); if( hlpfl1 ) pclose(hlpfl1);
+}
+//---------------------------------------------------------------------------
+std::string ws_account_user()
+{
+  if( access( WS_ACCOUNT_SH, R_OK ) != 0 ) return "";
+  std::string out1;
+  FILE *f1 = popen( "dash " WS_ACCOUNT_SH " status 2>/dev/null", "r" );
+  if( ! f1 ) return "";
+  char buf1[256];
+  while( fgets( buf1, sizeof buf1, f1 ) ) out1 += buf1;
+  pclose( f1 );
+  if( out1.compare( 0, 7, "SIGNED:" ) != 0 ) return "";
+  out1 = out1.substr( 7 );
+  const size_t e1 = out1.find_first_of( "\r\n" );
+  return (e1 == std::string::npos) ? out1 : out1.substr( 0, e1 );
+}
+//---------------------------------------------------------------------------
 void ws_run_profiler()
 {
   FILE *hlpfl1 = popen( WS_PROFILER_CMD, "w" ); if( hlpfl1 ) pclose(hlpfl1);

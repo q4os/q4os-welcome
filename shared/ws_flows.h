@@ -28,7 +28,7 @@ struct WsMainTexts
 };
 WsMainTexts ws_main_texts( WsDialogs &d, const WsSystem &sys );
 void ws_flow_button( WsDialogs &d, const WsSystem &sys, int n ); //pushButton1 .. pushButton6 clicked
-enum { ws_more_separator = 0, ws_more_effects = 1, ws_more_hwinfo = 2, ws_more_docs = 3, ws_more_patreon = 4, ws_more_donate = 5 };
+enum { ws_more_separator = 0, ws_more_effects = 1, ws_more_hwinfo = 2, ws_more_docs = 3, ws_more_patreon = 4, ws_more_donate = 5, ws_more_account = 6 };
 struct WsMoreItem
 {
   int id; //ws_more_*
@@ -37,6 +37,8 @@ struct WsMoreItem
 };
 std::vector<WsMoreItem> ws_more_options( WsDialogs &d, const WsSystem &sys ); //in menu order
 void ws_flow_more_option( WsDialogs &d, const WsSystem &sys, int id );
+std::string ws_account_label( WsDialogs &d ); //the menu item: "Sign in" or "Sign out", by the state
+std::string ws_title_suffix( WsDialogs &d ); //the window title's " - signed in (q4os.org: <user>)", as the Desktop Profiler's; "" when signed out
 //---------------------------------------------------------------------------
 #endif // WS_FLOWS_H
 //---------------------------------------------------------------------------

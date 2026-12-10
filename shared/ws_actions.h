@@ -25,6 +25,9 @@ std::string ws_edition_name( const std::string &text, const WsSystem &sys );
 //---------------------------------------------------------------------------
 //--- the buttons ---
 void ws_run_swcentre(); //Install Applications (background)
+bool ws_account_available(); //the q4os.org account window is installed
+void ws_run_account( bool signin ); //the q4os.org account window, closing itself once signed in (signin) or out; BLOCKS until it ends
+std::string ws_account_user(); //the q4os.org forum name this computer is signed in with, "" = signed out
 void ws_run_profiler(); //Run Desktop Profiler, through q4os-sw-profiler-common's launcher; BLOCKS until it ends
 void ws_install_codecs(); //Install Proprietary Codecs (background)
 //Screen scaling: the session's tool, run to its end (the caller hides the window meanwhile);
