@@ -1,3 +1,12 @@
+q4os-welcome (4.4.0-a9) UNRELEASED; urgency=medium
+
+  * Live session: Install Applications, Screen scaling, Switch start menu,
+    Set autologin and Install codecs first show a note that changes made in
+    the live system are lost on restart (Continue / Cancel). The Desktop
+    Profiler, Hardware info and More options are unchanged.
+
+ -- Q4OS Team <devteam@q4os.org>  Thu, 10 Dec 2026 20:03:37 +0100
+
 q4os-welcome (4.4.0-a8) UNRELEASED; urgency=medium
 
   * More options: "Sign in" / "Sign out" of the q4os.org account (q4os-account,

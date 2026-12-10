@@ -14,6 +14,8 @@ public:
   virtual std::string tr( const char *msgid ) = 0; //the "welcome-screen" catalog
   //Yes / No / Cancel: 1, 0, -1
   virtual int ask3( const std::string &title, const std::string &html, const std::string &yes, const std::string &no, bool warning ) = 0;
+  //Continue / Cancel: true = continue
+  virtual bool confirm( const std::string &title, const std::string &html, const std::string &cont ) = 0;
   virtual void info( const std::string &title, const std::string &html ) = 0;
   virtual void warning( const std::string &title, const std::string &html ) = 0;
   virtual void hide_main() = 0; //the Welcome window, while a tool it started runs

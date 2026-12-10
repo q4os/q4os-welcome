@@ -19,3 +19,11 @@
   no code change. Only known path that gives it: the account window closed (or Cancel) while "Contacting
   q4os.org ..." - the sign-in finishes in the background after Welcome has re-read the state. Next release: check
   Sign in / Sign out refreshes title + item on Plasma and on Trinity (Trinity not re-checked since 2026-12-08).
+- 2026-12-10 (a168, 4.4.0-a9, from the a156 tester round; owner: keep the buttons, add a note): in the live session
+  (/etc/q4oslivemedia) Install Applications, Screen scaling, Switch start menu, Set Autologin and Install Proprietary
+  Codecs first show "This is the live system. Changes made here are lost when you restart the computer, and the
+  installed system will not have them." with Continue / Cancel (shared ws_flow_live_ok, WsDialogs::confirm). Run
+  Desktop Profiler (refuses live installs itself), Hardware info and More options are unchanged. New msgids "Live
+  system", the note, "Continue" in all 18 catalogs. Trinity VM (a168, live marker simulated on an installed 6.11):
+  the note on all five buttons, Cancel does nothing, Continue goes on, no note on the Profiler, no note without the
+  marker. NOT tested: q4os-welcome5 (Plasma frontend, built only), a real live session, the translations on screen.

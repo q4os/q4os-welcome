@@ -16,6 +16,7 @@ struct WsSystem
   bool is_quarkos = false; //the Quark edition (its own name and background)
   std::string background; //the header image to show, "" when none is installed
   std::string hwinfo_cmd; //the hardware info tool of this session, "" when none is installed
+  bool is_live = false; //the live media session: changes made here are lost on restart
   bool swap_button4 = false; //Plasma: the "Switch start menu" button becomes "Hardware info"
   long long int phmemsize = 0;
 };

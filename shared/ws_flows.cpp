@@ -99,18 +99,26 @@ WsMainTexts ws_main_texts( WsDialogs &d, const WsSystem &sys )
   return t;
 }
 //---------------------------------------------------------------------------
+//in the live session: a note that what the button changes is lost on restart (owner, a156); true = go on.
+//Not for the Desktop Profiler, which refuses the live session itself, nor for Hardware info and More options.
+static bool ws_flow_live_ok( WsDialogs &d, const WsSystem &sys )
+{
+  if( ! sys.is_live ) return true;
+  return d.confirm( d.tr(WS_STR_LIVE_SYSTEM), d.tr(WS_STR_LIVE_NOTE), d.tr(WS_STR_CONTINUE) );
+}
+//---------------------------------------------------------------------------
 void ws_flow_button( WsDialogs &d, const WsSystem &sys, int n )
 {
   switch( n ) {
-    case 1: ws_run_swcentre(); break;
+    case 1: if( ws_flow_live_ok( d, sys ) ) ws_run_swcentre(); break;
     case 2: ws_flow_run_profiler( d ); break;
-    case 3: ws_flow_screen_scaling( d, sys ); break;
+    case 3: if( ws_flow_live_ok( d, sys ) ) ws_flow_screen_scaling( d, sys ); break;
     case 4:
       if( sys.swap_button4 ) ws_hw_info( sys );
-      else if( ws_flow_trinity_only( d, sys ) ) d.startmenu_dialog();
+      else if( ws_flow_trinity_only( d, sys ) && ws_flow_live_ok( d, sys ) ) d.startmenu_dialog();
       break;
-    case 5: ws_flow_autologin( d, sys ); break;
-    case 6: ws_install_codecs(); break;
+    case 5: if( ws_flow_live_ok( d, sys ) ) ws_flow_autologin( d, sys ); break;
+    case 6: if( ws_flow_live_ok( d, sys ) ) ws_install_codecs(); break;
   }
 }
 //---------------------------------------------------------------------------

@@ -22,6 +22,10 @@ public:
     if( r == KMessageBox::No ) return 0;
     return -1;
   }
+  bool confirm( const std::string &title, const std::string &html, const std::string &cont )
+  {
+    return KMessageBox::warningContinueCancel( p, q(html), q(title), KGuiItem(q(cont)) ) == KMessageBox::Continue;
+  }
   void info( const std::string &title, const std::string &html ) { KMessageBox::information( p, q(html), q(title) ); }
   void warning( const std::string &title, const std::string &html ) { KMessageBox::sorry( p, q(html), q(title) ); }
   void hide_main() { if( mw ) mw->hide(); }

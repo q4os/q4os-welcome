@@ -61,6 +61,7 @@ WsSystem ws_probe()
 {
   WsSystem sys;
   sys.is_quarkos = ws_file_exists("/var/lib/q4os/isquarkos.stp");
+  sys.is_live = ws_file_exists(WS_LIVEMEDIA_FILE);
   sys.session = ws_getenv("QDSK_SESSION");
   sys.qaptdistr = ws_getenv("QAPTDISTR");
 

@@ -27,6 +27,15 @@ public:
     if( box.clickedButton() == n ) return 0;
     return -1;
   }
+  bool confirm( const std::string &title, const std::string &html, const std::string &cont ) override
+  {
+    QMessageBox box( QMessageBox::Information, ws_q(title), ws_q(html), QMessageBox::NoButton, p );
+    QPushButton *c = box.addButton( ws_q(cont), QMessageBox::AcceptRole );
+    box.addButton( QMessageBox::Cancel );
+    box.setDefaultButton( c );
+    box.exec();
+    return box.clickedButton() == c;
+  }
   void info( const std::string &title, const std::string &html ) override { QMessageBox::information( p, ws_q(title), ws_q(html) ); }
   void warning( const std::string &title, const std::string &html ) override { QMessageBox::warning( p, ws_q(title), ws_q(html) ); }
   void hide_main() override { if( mw ) mw->hide(); }
