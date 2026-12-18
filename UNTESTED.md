@@ -26,4 +26,5 @@
   Desktop Profiler (refuses live installs itself), Hardware info and More options are unchanged. New msgids "Live
   system", the note, "Continue" in all 18 catalogs. Trinity VM (a168, live marker simulated on an installed 6.11):
   the note on all five buttons, Cancel does nothing, Continue goes on, no note on the Profiler, no note without the
-  marker. NOT tested: q4os-welcome5 (Plasma frontend, built only), a real live session, the translations on screen.
+  marker. 6.11 r2 Plasma live session (a201, 2026-12-18): Install Applications shows the note (q4os-welcome5). NOT tested:
+  the other four buttons on Plasma, the Trinity live session, the translations on screen.
