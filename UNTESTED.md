@@ -28,3 +28,5 @@
   the note on all five buttons, Cancel does nothing, Continue goes on, no note on the Profiler, no note without the
   marker. 6.11 r2 Plasma live session (a201, 2026-12-18): Install Applications shows the note (q4os-welcome5). NOT tested:
   the other four buttons on Plasma, the Trinity live session, the translations on screen.
+
+- 2026-12-22: Swedish added (volunteer, q4os-i18n PR #72). Checked: msgfmt -c, placeholders and tags, every string read. Not checked: a Swedish session on screen. The three live-system strings of 4.4.0-a9 are not in q4os-i18n yet and stay English in Swedish.
