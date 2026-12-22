@@ -4,6 +4,8 @@ q4os-welcome (4.4.0-a10) UNRELEASED; urgency=medium
     menu entry names included.
   * Menu entry names in Czech and Hebrew, the missing ones filled in the other
     languages.
+  * Plasma window: load Qt's own translation too, Hebrew windows are laid out
+    right to left.
 
  -- Q4OS Team <devteam@q4os.org>  Tue, 22 Dec 2026 17:29:26 +0100
 

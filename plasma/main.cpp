@@ -16,9 +16,12 @@
 #include <QFile>
 #include <QGuiApplication>
 #include <QIcon>
+#include <QLibraryInfo>
+#include <QLocale>
 #include <QMainWindow>
 #include <QScreen>
 #include <QTimer>
+#include <QTranslator>
 
 #include <clocale>
 #include <unistd.h>
@@ -62,6 +65,11 @@ static bool plasma_starting()
 int main( int argc, char **argv )
 {
   QApplication app(argc, argv);
+  //Qt's own texts and the layout direction (Hebrew windows mirrored), from qttranslations5-l10n
+  QTranslator qt_translator;
+  if( qt_translator.load(QLocale::system(), "qtbase", "_", QLibraryInfo::location(QLibraryInfo::TranslationsPath)) ) {
+    app.installTranslator(&qt_translator);
+  }
   //Wayland has no _NET_WM_ICON: KWin takes a window's icon from the .desktop file whose name
   //matches the app id, and Qt takes the app id from here (default: the executable name, for
   //which no .desktop exists). Names the file this package installs as
