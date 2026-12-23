@@ -41,7 +41,7 @@
 #define WS_STR_WARNING WS_NOOP("Warning !")
 #define WS_STR_TURN_ON WS_NOOP("Turn ON")
 #define WS_STR_REVERT_DEFAULTS WS_NOOP("Revert to defaults")
-#define WS_STR_EFFECTS_ENABLED WS_NOOP("<p>Desktop effects have been enabled. Please login again to take changes effect.</p>")
+#define WS_STR_EFFECTS_ENABLED WS_NOOP("<p>Desktop effects have been enabled. Please log in again for the changes to take effect.</p>")
 #define WS_STR_EFFECTS_DISABLED WS_NOOP("<p>Desktop effects have been disabled.</p>")
 //--- automatic login ---
 #define WS_STR_AUTOLOGIN_ASK WS_NOOP("<p>Do you want to enable Automatic login ?</p>")
