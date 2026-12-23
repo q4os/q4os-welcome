@@ -8,6 +8,9 @@ q4os-welcome (4.4.0-a10) UNRELEASED; urgency=medium
     right to left.
   * Translations corrected in 14 languages
     (typos, grammar, wrong meanings, broken tags).
+  * Set Autologin: asks to turn autologin off when it is on (TODO 128)
+  * Set Autologin: the window does not freeze while the password prompt
+    waits (TODO 23)
 
  -- Q4OS Team <devteam@q4os.org>  Tue, 22 Dec 2026 17:29:26 +0100
 

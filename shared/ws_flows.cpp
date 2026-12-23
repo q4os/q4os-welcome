@@ -40,12 +40,16 @@ void ws_flow_desktop_effects( WsDialogs &d, const WsSystem &sys )
 //---------------------------------------------------------------------------
 void ws_flow_autologin( WsDialogs &d, const WsSystem &sys )
 {
-  const int res1 = d.ask3( d.tr(WS_STR_AUTOLOGIN_CONFIG), d.tr(WS_STR_AUTOLOGIN_ASK), d.tr(WS_STR_AUTOLOGIN_ENABLE), d.tr(WS_STR_REVERT_DEFAULTS), false );
-  if( res1 == 1 ) {
-    if( ws_autologin( true, sys ) ) d.info( d.tr(WS_STR_AUTOLOGIN), d.tr(WS_STR_AUTOLOGIN_ENABLED) );
-  } else if( res1 == 0 ) {
-    if( ws_autologin( false, sys ) ) d.info( d.tr(WS_STR_AUTOLOGIN), d.tr(WS_STR_AUTOLOGIN_DISABLED) );
+  const bool enable = ! ws_autologin_on();
+  if( enable ) {
+    if( ! d.confirm( d.tr(WS_STR_AUTOLOGIN_CONFIG), d.tr(WS_STR_AUTOLOGIN_ASK), d.tr(WS_STR_AUTOLOGIN_ENABLE) ) ) return;
+  } else {
+    if( ! d.confirm( d.tr(WS_STR_AUTOLOGIN_CONFIG), d.tr(WS_STR_AUTOLOGIN_OFF_ASK), d.tr(WS_STR_TURN_OFF) ) ) return;
   }
+  d.hide_main(); //the window can't repaint while the password prompt waits
+  const bool ok = ws_autologin( enable, sys );
+  d.show_main();
+  if( ok ) d.info( d.tr(WS_STR_AUTOLOGIN), enable ? d.tr(WS_STR_AUTOLOGIN_ENABLED) : d.tr(WS_STR_AUTOLOGIN_DISABLED) );
 }
 //---------------------------------------------------------------------------
 void ws_flow_screen_scaling( WsDialogs &d, const WsSystem &sys )

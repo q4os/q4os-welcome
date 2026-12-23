@@ -35,3 +35,5 @@
 - 2026-12-23 (a220): translations corrected in 14 languages after a two-reviewer read by Claude; only agreed, clear errors, not reviewed by native speakers; q4os-i18n carries the same files.
   Checked: msgfmt -c, msgids unchanged, placeholders, tags, accelerators, line breaks. Not checked: on screen (no build, no VM).
   Before / after / reason per string: task record a220 (REPORT.html).
+
+- 2026-12-23 (a224, TODO 128, 23): Set Autologin asks "Do you want to turn it off ?" when autologin is on; the window hides while the password prompt waits. New msgids "Automatic login is on ..." and "Turn off" in all 19 catalogs (written by Claude, not native-reviewed). Checked in 6.11 VMs, Trinity and Plasma: on, off, cancel at the password. Not checked: the translations on screen, autologin set through Plasma's own settings.

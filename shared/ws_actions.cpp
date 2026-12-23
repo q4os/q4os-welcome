@@ -177,6 +177,14 @@ void ws_hw_info( const WsSystem &sys )
   ws_background( sys.hwinfo_cmd );
 }
 //---------------------------------------------------------------------------
+bool ws_autologin_on()
+{
+  //ctrl-autologin writes the config of both login screens, the one in use decides
+  if( system("grep -qs sddm /etc/X11/default-display-manager") == 0 )
+    return system("[ -n \"$( cat /etc/sddm.conf.d/*.conf /etc/sddm.conf 2>/dev/null | sed -n 's/^User=//p' | tail -n 1 )\" ]") == 0; //the last one counts
+  return system("[ \"$( kreadcfgpm --file /etc/trinity/tdm/tdmrc --group X-:0-Core --key AutoLoginEnable )\" = true ]") == 0;
+}
+//---------------------------------------------------------------------------
 bool ws_autologin( bool enable, const WsSystem &sys )
 {
   if( sys.session == "trinity" ) {

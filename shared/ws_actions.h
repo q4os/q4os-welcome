@@ -37,6 +37,7 @@ bool ws_screen_scaling( const WsSystem &sys );
 void ws_hw_info( const WsSystem &sys ); //background
 //---------------------------------------------------------------------------
 //--- automatic login (asks for the password itself: tdesudo in Trinity, polkit elsewhere) ---
+bool ws_autologin_on(); //the state in the config of the login screen in use
 bool ws_autologin( bool enable, const WsSystem &sys ); //true: the password was given and the change made
 bool ws_sudo_ok(); //the password was given to tdesudo: sudo works without asking now
 //---------------------------------------------------------------------------

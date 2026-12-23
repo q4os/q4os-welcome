@@ -45,6 +45,8 @@
 #define WS_STR_EFFECTS_DISABLED WS_NOOP("<p>Desktop effects have been disabled.</p>")
 //--- automatic login ---
 #define WS_STR_AUTOLOGIN_ASK WS_NOOP("<p>Do you want to enable Automatic login ?</p>")
+#define WS_STR_AUTOLOGIN_OFF_ASK WS_NOOP("<p>Automatic login is on. Do you want to turn it off ?</p>")
+#define WS_STR_TURN_OFF WS_NOOP("Turn off")
 #define WS_STR_AUTOLOGIN_CONFIG WS_NOOP("Autologin configuration")
 #define WS_STR_AUTOLOGIN_ENABLE WS_NOOP("Enable Autologin")
 #define WS_STR_AUTOLOGIN WS_NOOP("Automatic login")
