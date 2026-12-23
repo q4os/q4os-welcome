@@ -6,6 +6,8 @@ q4os-welcome (4.4.0-a10) UNRELEASED; urgency=medium
     languages.
   * Plasma window: load Qt's own translation too, Hebrew windows are laid out
     right to left.
+  * Translations corrected in 14 languages
+    (typos, grammar, wrong meanings, broken tags).
 
  -- Q4OS Team <devteam@q4os.org>  Tue, 22 Dec 2026 17:29:26 +0100
 

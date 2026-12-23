@@ -31,3 +31,7 @@
 
 - 2026-12-22: Swedish added (volunteer, q4os-i18n PR #72). Checked: msgfmt -c, placeholders and tags, every string read. The newest strings written by Claude, not native-reviewed. Seen on screen since (a215, 6.11 r2 VMs): the main windows in Swedish, Czech and Hebrew, Trinity and Plasma. Left: the other languages and dialogs.
 - 2026-12-22: translations completed to 19 languages (Czech, Hebrew and the gaps in the others written by Claude, not native-reviewed). Checked: msgfmt -c, placeholders and tags. Seen on screen since (a215, 6.11 r2 VMs): the main windows in Swedish, Czech and Hebrew, Trinity and Plasma. Left: the other languages and dialogs.
+
+- 2026-12-23 (a220): translations corrected in 14 languages after a two-reviewer read by Claude; only agreed, clear errors, not reviewed by native speakers; q4os-i18n carries the same files.
+  Checked: msgfmt -c, msgids unchanged, placeholders, tags, accelerators, line breaks. Not checked: on screen (no build, no VM).
+  Before / after / reason per string: task record a220 (REPORT.html).
