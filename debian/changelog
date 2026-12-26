@@ -14,6 +14,8 @@ q4os-welcome (4.4.0-a10) UNRELEASED; urgency=medium
   * An English text corrected, in step with its translations (TODO 232)
   * Plasma: the window is as tall as its text needs; with a larger font the
     last line of the German welcome text was cut.
+  * Spanish: the button of the proprietary codecs said "private codecs" (a225
+    F124)
 
  -- Q4OS Team <devteam@q4os.org>  Tue, 22 Dec 2026 17:29:26 +0100
 
