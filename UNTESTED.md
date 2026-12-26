@@ -45,3 +45,8 @@
 
 - 2026-12-26 (a229, a225 F124; 4.4.0-a10): Spanish button "Instalar Códecs Propietarios" (was "... Codecs Privados"). Seen on
   Q4OS 6 Plasma with the compiled catalogue copied in: the wider button fits. The Trinity window was not opened.
+
+## Plasma: "Install New Language" in More options (a225 F96) - 4.4.0-a10
+New string in the 19 catalogs (written by Claude, not native-reviewed). Tested 2026-12-26 on Q4OS 6 Plasma with the
+built packages and q4os-base 4.31.22-a9: the item is in the menu (German session) and starts the tool. Not tested:
+Trinity (the item must not show), a PC with the older q4os-base (the item must not show), the live session note.
