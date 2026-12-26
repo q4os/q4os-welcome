@@ -16,6 +16,8 @@ q4os-welcome (4.4.0-a10) UNRELEASED; urgency=medium
     last line of the German welcome text was cut.
   * Spanish: the button of the proprietary codecs said "private codecs" (a225
     F124)
+  * Plasma: "Install New Language" in More options, with q4os-base 4.31.22-a9
+    or newer (a225 F96)
 
  -- Q4OS Team <devteam@q4os.org>  Tue, 22 Dec 2026 17:29:26 +0100
 

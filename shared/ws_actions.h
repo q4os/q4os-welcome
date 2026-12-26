@@ -16,6 +16,7 @@ struct WsSystem
   bool is_quarkos = false; //the Quark edition (its own name and background)
   std::string background; //the header image to show, "" when none is installed
   std::string hwinfo_cmd; //the hardware info tool of this session, "" when none is installed
+  std::string addlang_cmd; //Plasma: the "Install New Language" tool of q4os-base, "" when it is not there
   bool is_live = false; //the live media session: changes made here are lost on restart
   bool swap_button4 = false; //Plasma: the "Switch start menu" button becomes "Hardware info"
   long long int phmemsize = 0;
@@ -35,6 +36,7 @@ void ws_install_codecs(); //Install Proprietary Codecs (background)
 //false when no tool is installed
 bool ws_screen_scaling( const WsSystem &sys );
 void ws_hw_info( const WsSystem &sys ); //background
+void ws_install_language( const WsSystem &sys ); //background
 //---------------------------------------------------------------------------
 //--- automatic login (asks for the password itself: tdesudo in Trinity, polkit elsewhere) ---
 bool ws_autologin_on(); //the state in the config of the login screen in use

@@ -71,6 +71,8 @@ WsSystem ws_probe()
   sys.hwinfo_cmd = "";
   if( (sys.session == "plasma") && ws_file_exists("/usr/bin/cpuqinfo5.exu") ) sys.hwinfo_cmd = "/usr/bin/cpuqinfo5.exu";
   if( (sys.session == "trinity") && ws_file_exists("/usr/bin/cpuqinfo.exu") ) sys.hwinfo_cmd = "/usr/bin/cpuqinfo.exu";
+  //Plasma: the language packages of the installed programs; Trinity has "Install New Language" in its Control panel
+  if( (sys.session == "plasma") && ws_file_exists(WS_ADDLANG_SCRIPT) ) sys.addlang_cmd = "dash " WS_ADDLANG_SCRIPT;
   //swap button "switch start menu" to "hardware info" for plasma desktop
   sys.swap_button4 = (sys.session == "plasma") && (sys.hwinfo_cmd.length() > 1);
 
@@ -175,6 +177,12 @@ void ws_hw_info( const WsSystem &sys )
 {
   if( sys.hwinfo_cmd.empty() ) return;
   ws_background( sys.hwinfo_cmd );
+}
+//---------------------------------------------------------------------------
+void ws_install_language( const WsSystem &sys )
+{
+  if( sys.addlang_cmd.empty() ) return;
+  ws_background( sys.addlang_cmd );
 }
 //---------------------------------------------------------------------------
 bool ws_autologin_on()

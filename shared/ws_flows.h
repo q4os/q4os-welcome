@@ -28,7 +28,7 @@ struct WsMainTexts
 };
 WsMainTexts ws_main_texts( WsDialogs &d, const WsSystem &sys );
 void ws_flow_button( WsDialogs &d, const WsSystem &sys, int n ); //pushButton1 .. pushButton6 clicked
-enum { ws_more_separator = 0, ws_more_effects = 1, ws_more_hwinfo = 2, ws_more_docs = 3, ws_more_patreon = 4, ws_more_donate = 5, ws_more_account = 6 };
+enum { ws_more_separator = 0, ws_more_effects = 1, ws_more_hwinfo = 2, ws_more_docs = 3, ws_more_patreon = 4, ws_more_donate = 5, ws_more_account = 6, ws_more_language = 7 };
 struct WsMoreItem
 {
   int id; //ws_more_*

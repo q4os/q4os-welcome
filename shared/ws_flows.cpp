@@ -132,6 +132,7 @@ std::vector<WsMoreItem> ws_more_options( WsDialogs &d, const WsSystem &sys )
   if( sys.session == "trinity" ) m.push_back( { ws_more_effects, d.tr(WS_STR_DESKTOP_EFFECTS), "", "" } );
   //with Plasma's button 4 already "Hardware info", the menu has no second one
   if( ! sys.swap_button4 && sys.hwinfo_cmd.length() > 1 ) m.push_back( { ws_more_hwinfo, d.tr(WS_STR_HARDWARE_INFO), "", "" } );
+  if( ! sys.addlang_cmd.empty() ) m.push_back( { ws_more_language, d.tr(WS_STR_INSTALL_LANGUAGE), "", "" } );
   m.push_back( { ws_more_account, ws_account_label( d ), "", "" } ); //Sign in / Sign out (owner 2026-12-08)
   m.push_back( { ws_more_docs, d.tr(WS_STR_DOCUMENTS_ONLINE), "", "" } );
   m.push_back( { ws_more_separator, "", "", "" } );
@@ -146,6 +147,7 @@ void ws_flow_more_option( WsDialogs &d, const WsSystem &sys, int id )
   switch( id ) {
     case ws_more_effects: ws_flow_desktop_effects( d, sys ); break;
     case ws_more_hwinfo: ws_hw_info( sys ); break;
+    case ws_more_language: if( ws_flow_live_ok( d, sys ) ) ws_install_language( sys ); break;
     case ws_more_account:
       //signed out: the account window's sign-in; signed in: the window with its Sign out button; either way back here when done (owner 2026-12-08)
       if( ! ws_account_available() ) { d.info( ws_account_label( d ), d.tr(WS_STR_ACCOUNT_MISSING) ); break; }

@@ -23,6 +23,7 @@
 #define WS_STR_HARDWARE_INFO_TIP WS_NOOP("Well arranged system hardware information.")
 #define WS_STR_DESKTOP_EFFECTS WS_NOOP("Desktop effects")
 #define WS_STR_DOCUMENTS_ONLINE WS_NOOP("Documents online")
+#define WS_STR_INSTALL_LANGUAGE WS_NOOP("Install New Language")
 #define WS_STR_SIGN_IN WS_NOOP("Sign in")
 #define WS_STR_SIGN_OUT WS_NOOP("Sign out")
 #define WS_STR_SIGNED_IN WS_NOOP("signed in")
