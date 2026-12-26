@@ -16,6 +16,7 @@
 #include <QFile>
 #include <QGuiApplication>
 #include <QIcon>
+#include <QLayout>
 #include <QLibraryInfo>
 #include <QLocale>
 #include <QMainWindow>
@@ -88,6 +89,12 @@ int main( int argc, char **argv )
   mainWin.setCentralWidget( Form1 );
   Form1->show();
   mainWin.adjustSize();
+  //the size hint of a word-wrapped text assumes a wider window than this one: with a larger font the last line of the
+  //longest translations (German) was cut. Give the window the height its content needs at this width (a225 F84)
+  if( Form1->layout() != nullptr && Form1->layout()->hasHeightForWidth() ) {
+    const int hneed = Form1->layout()->totalHeightForWidth( mainWin.width() );
+    if( hneed > mainWin.height() ) mainWin.resize( mainWin.width(), hneed );
+  }
   auto showMainWin = [&app, &mainWin]() {
     //the Trinity window's place: centred, in the upper part of the screen
     const QRect scr = app.primaryScreen()->availableGeometry();

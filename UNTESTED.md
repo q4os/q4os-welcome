@@ -37,3 +37,8 @@
   Before / after / reason per string: task record a220 (REPORT.html).
 
 - 2026-12-23 (a224, TODO 128, 23): Set Autologin asks "Do you want to turn it off ?" when autologin is on; the window hides while the password prompt waits. New msgids "Automatic login is on ..." and "Turn off" in all 19 catalogs (written by Claude, not native-reviewed). Checked in 6.11 VMs, Trinity and Plasma: on, off, cancel at the password. Not checked: the translations on screen, autologin set through Plasma's own settings.
+
+- 2026-12-26 (a229, a225 F84; 4.4.0-a10): plasma/main.cpp gives the window the height its word-wrapped text needs at the
+  window's width. Tested on Q4OS 6 Plasma from the built q4os-welcome5: German with fonts enlarged by QT_FONT_DPI=106 was cut
+  before and is whole now, also at 120; German and English at the normal size keep their window. Not tested: the tester's
+  real case (Trinity install with Plasma added in the Profiler), other long languages, Q4OS 5, Quark.

@@ -12,6 +12,8 @@ q4os-welcome (4.4.0-a10) UNRELEASED; urgency=medium
   * Set Autologin: the window does not freeze while the password prompt
     waits (TODO 23)
   * An English text corrected, in step with its translations (TODO 232)
+  * Plasma: the window is as tall as its text needs; with a larger font the
+    last line of the German welcome text was cut.
 
  -- Q4OS Team <devteam@q4os.org>  Tue, 22 Dec 2026 17:29:26 +0100
 
