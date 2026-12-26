@@ -42,3 +42,6 @@
   window's width. Tested on Q4OS 6 Plasma from the built q4os-welcome5: German with fonts enlarged by QT_FONT_DPI=106 was cut
   before and is whole now, also at 120; German and English at the normal size keep their window. Not tested: the tester's
   real case (Trinity install with Plasma added in the Profiler), other long languages, Q4OS 5, Quark.
+
+- 2026-12-26 (a229, a225 F124; 4.4.0-a10): Spanish button "Instalar Códecs Propietarios" (was "... Codecs Privados"). Seen on
+  Q4OS 6 Plasma with the compiled catalogue copied in: the wider button fits. The Trinity window was not opened.
