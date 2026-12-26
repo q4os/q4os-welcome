@@ -18,6 +18,8 @@ q4os-welcome (4.4.0-a10) UNRELEASED; urgency=medium
     F124)
   * Plasma: "Install New Language" in More options, with q4os-base 4.31.22-a9
     or newer (a225 F96)
+  * Brazilian Portuguese: "Instalar aplicativos", the name the start menu and
+    the Software Centre use, in place of the European "Aplicações" (a225 F129)
 
  -- Q4OS Team <devteam@q4os.org>  Tue, 22 Dec 2026 17:29:26 +0100
 
