@@ -1,5 +1,7 @@
 q4os-welcome (4.4.0-a12) UNRELEASED; urgency=medium
 
   * Initial commit
+  * Quarkos: the name in the heading of the Welcome screen has a thin light
+    edge, so it can be read with a dark look too.
 
  -- Q4OS Team <q4os@q4os.org>  Wed, 30 Dec 2026 11:48:09 +0100
